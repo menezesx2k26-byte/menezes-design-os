@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --filter @menezes-design/catalog dev",
     "storybook": "pnpm --filter @menezes-design/storybook storybook",
+    "design:route": "node scripts/design-route.mjs",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "node --test scripts/*.test.mjs",
