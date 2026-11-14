@@ -1,0 +1,176 @@
+{
+  "name": "Menezes Design OS",
+  "version": "0.1.0",
+  "repository": "https://github.com/menezesx2k26-byte/menezes-design-os",
+  "privacy": {
+    "catalog": "public",
+    "source": "private",
+    "registry": "private",
+    "storybook": "private"
+  },
+  "workspaces": [
+    {
+      "id": "tokens",
+      "name": "@menezes-design/tokens",
+      "description": "Cores, espaçamento e variáveis semânticas"
+    },
+    {
+      "id": "ui",
+      "name": "@menezes-design/ui",
+      "description": "Primitivos React próprios e acessíveis"
+    },
+    {
+      "id": "motion",
+      "name": "@menezes-design/motion",
+      "description": "Movimento com suporte a redução"
+    },
+    {
+      "id": "blocks",
+      "name": "@menezes-design/blocks",
+      "description": "Composição e seções reutilizáveis"
+    },
+    {
+      "id": "catalog",
+      "name": "@menezes-design/catalog",
+      "description": "Portal público integrado"
+    },
+    {
+      "id": "storybook",
+      "name": "@menezes-design/storybook",
+      "description": "Documentação visual de desenvolvimento (privada)"
+    }
+  ],
+  "themes": [
+    {
+      "id": "orbit",
+      "label": "Orbit / Tecnologia",
+      "accent": "#6554eb",
+      "glow": "#c4b5fd",
+      "surface": "#10111d"
+    },
+    {
+      "id": "atelier",
+      "label": "Atelier / Editorial",
+      "accent": "#bb6844",
+      "glow": "#eecdb0",
+      "surface": "#191512"
+    },
+    {
+      "id": "civic",
+      "label": "Civic / Trabalho",
+      "accent": "#176b65",
+      "glow": "#a1dace",
+      "surface": "#0d2628"
+    },
+    {
+      "id": "ritual",
+      "label": "Ritual / Educação",
+      "accent": "#af497d",
+      "glow": "#ffc6dc",
+      "surface": "#231421"
+    }
+  ],
+  "sources": [
+    {
+      "name": "UI/UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "role": "design intelligence; style, palette, typography, UX, stack guidance",
+      "license": "MIT; recheck upstream"
+    },
+    {
+      "name": "React Bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "role": "candidate for animations and visual effects",
+      "license": "MIT with Commons Clause; do not redistribute as a library"
+    },
+    {
+      "name": "21st.dev",
+      "url": "https://github.com/21st-dev/21st",
+      "role": "candidate sections and composition",
+      "license": "verify per component"
+    },
+    {
+      "name": "shadcn/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "role": "component and registry patterns",
+      "license": "verify upstream and source"
+    },
+    {
+      "name": "GetDesign.md",
+      "url": "https://getdesign.md/",
+      "role": "design references and DESIGN.md inspiration",
+      "license": "reference only; verify each source"
+    },
+    {
+      "name": "Emil Kowalski",
+      "url": "https://github.com/emilkowalski/skills",
+      "role": "motion and interaction design engineering",
+      "license": "verify before vendoring"
+    },
+    {
+      "name": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "role": "design audit and polish",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Taste Skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "role": "visual composition and design taste",
+      "license": "verify before vendoring"
+    }
+  ],
+  "registry": [
+    {
+      "name": "design-button",
+      "title": "Design Button",
+      "description": "Owned accessible semantic button component. Source-only internal registry entry.",
+      "type": "registry:ui"
+    }
+  ],
+  "routes": [
+    {
+      "need": "strategy",
+      "specialists": [
+        "UI/UX Pro Max",
+        "GetDesign.md",
+        "Taste Skill"
+      ]
+    },
+    {
+      "need": "foundation",
+      "specialists": [
+        "shadcn/ui",
+        "UI/UX Pro Max"
+      ]
+    },
+    {
+      "need": "motion",
+      "specialists": [
+        "Emil Kowalski",
+        "React Bits"
+      ]
+    },
+    {
+      "need": "sections",
+      "specialists": [
+        "21st.dev",
+        "Taste Skill"
+      ]
+    },
+    {
+      "need": "critique",
+      "specialists": [
+        "Impeccable",
+        "UI/UX Pro Max"
+      ]
+    },
+    {
+      "need": "accessibility",
+      "specialists": [
+        "Impeccable",
+        "shadcn/ui"
+      ]
+    }
+  ]
+}
