@@ -48,6 +48,14 @@ function App() {
     window.addEventListener("hashchange",onHash);
     return ()=>window.removeEventListener("hashchange",onHash);
   },[]);
+  useEffect(()=>{
+    const nav = document.querySelector<HTMLElement>(".mobile-navigation");
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if(nav && current && nav.clientWidth>0) {
+      const left = Math.max(0,current.offsetLeft - nav.offsetLeft + current.offsetWidth/2 - nav.clientWidth/2);
+      nav.scrollTo({left,behavior:"instant"});
+    }
+  },[view]);
   const go = (target:Screen) => {
     if(window.location.hash !== "#/"+target) window.location.hash="/"+target;
     else { setView(target); window.scrollTo({top:0,behavior:"instant"}); }
@@ -58,7 +66,7 @@ function App() {
     try {await navigator.clipboard.writeText(sample);setCopied(true);}catch{setCopied(false);}
   };
   return <main className="portal" data-design-theme={theme}>
-    <a href="#content" className="skip-link">Ir ao conteúdo</a>
+    <a href="#content" className="skip-link" onClick={event=>{event.preventDefault();document.getElementById("content")?.focus();}}>Ir ao conteúdo</a>
     <div className="portal-grid">
       <aside className="sidebar">
         <div className="brand-box">
@@ -116,7 +124,7 @@ function App() {
               <DesignPanel className="demo-panel"><div className="demo-head"><span>02 / DESIGN PANEL</span><span>TOKENS SEMÂNTICOS</span></div><div className="nested-preview"><span className="panel-overline">CONTENT SURFACE</span><strong>Consistência, sem rigidez.</strong><p>Uma superfície que responde ao tema sem alterar o componente.</p><div className="nested-chips"><span>Surface</span><span>Border</span><span>Radius</span></div></div></DesignPanel>
             </div>
             <div className="section-heading"><div><span className="eyebrow muted-eyebrow">03 / BLOCKS</span><h2>Seções compostas.</h2></div></div>
-            <div className="hero-demo"><EditorialHero eyebrow="EDITORIAL HERO / COMPONENTE REAL" title="Estrutura para criar algo único." description="O pacote de blocos importa o botão do pacote UI. O tema controla a identidade sem duplicar componentes." actionLabel="Testar ação" onAction={()=>setCount(c=>c+1)}/></div>
+            <div className="hero-demo"><EditorialHero headingLevel={2} eyebrow="EDITORIAL HERO / COMPONENTE REAL" title="Estrutura para criar algo único." description="O pacote de blocos importa o botão do pacote UI. O tema controla a identidade sem duplicar componentes." actionLabel="Testar ação" onAction={()=>setCount(c=>c+1)}/></div>
             <div className="code-panel"><div><span>EXEMPLO DE IMPORTAÇÃO</span><button onClick={copyImport}>{copied?"Copiado":"Copiar"} <span aria-hidden="true">⧉</span></button></div><pre><code>{'import { DesignButton, DesignPanel } from "@menezes-design/ui";'}</code></pre><p>O uso em outros repositórios exige distribuição versionada e autenticação. O registry de origem não foi aberto ao público.</p></div>
           </div>}
           {view==="themes" && <div className="page-enter">
