@@ -121,7 +121,7 @@ a {color:inherit}
 .nested-chips span {background:var(--ds-panel);padding:7px 9px;border:1px solid var(--ds-border);border-radius:7px;font-size:10px}
 .hero-demo {padding:0 32px;border:1px solid var(--ds-border);border-radius:16px;background:var(--ds-panel);margin:0 0 28px;overflow:clip}
 .hero-demo .ds-hero {max-width:800px}
-.hero-demo .ds-hero h1 {font-size:clamp(37px,4vw,61px);letter-spacing:-.07em}
+.hero-demo .ds-hero h1, .hero-demo .ds-hero h2 {font-size:clamp(37px,4vw,61px);letter-spacing:-.07em}
 .code-panel,.command-box {border-radius:12px;background:#090c14;border:1px solid var(--ds-border);padding:23px;margin-top:25px}
 .code-panel>div {display:flex;justify-content:space-between;align-items:center;gap:15px}
 .code-panel>div>span,.command-box>span {font-size:10px;letter-spacing:.15em;color:#9f99c7;font-weight:800}
