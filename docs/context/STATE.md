@@ -55,3 +55,19 @@ Evidence:
 Files for reproducibility: `deploy/compose.yaml`, `deploy/Caddyfile.design`, `deploy/activate-caddy.sh`, `deploy/README.md`.
 
 Remaining before platform maturity DoD: check DNS convergence from multiple resolvers, real browser/mobile visual and accessibility review, independent versioned private distribution plan, candidate consumer pilot and global router PR #67 review/merge. The web preview being live does not mean these gates passed.
+
+
+## Final promotion — 2026-11-14
+
+The first public preview release `20261114-bcc3788c` was upgraded with a mobile layout correction. A 390px Playwright viewport initially exposed document width 634px due to decorative hero overflow. Fixed `apps/catalog/src/site.css` with `.site-shell{overflow-x:clip}`; verified the document width is now **390px at 390px viewport**, and theme change to `civic` works.
+
+Source commits:
+- `3585a8d193ab628ace6cb068593ab57a75805e51` — header label reflects public preview;
+- `acbbb79571a6d8bda7d44f9de287fc4912649a6d` — overflow correction;
+- `058627eb28b9ab2237fdb802972d8ce59596bb97` — robust scoped release promotion script.
+
+The first attempted promotion reverted automatically because the healthcheck interval was longer than the 24-second readiness window; the previous release stayed live. The promotion script was corrected to allow up to 90 seconds. Second attempt returned `RELEASE_PROMOTED=20261114-acbbb795`, exit 0.
+
+**Current production preview release:** `/opt/menezes-design-os/releases/20261114-acbbb795/dist`, verified as the actual `current` symlink. Container `design-os-web` **healthy**; Caddy configuration **valid**. External HTTPS `200` with certificate validation result `0`; new JS returns `200`, 227963 bytes. Existing `mcp.menezesdev.tech` still returns `200`. Both `1.1.1.1` and `8.8.8.8` DNS resolvers now return `179.236.241.135`. Public Playwright browser loaded the site, changed the theme, and showed zero console errors.
+
+Rollback source release `20261114-bcc3788c` was retained. No other product deploy or Caddy route was replaced. Registry and Storybook remain private.
