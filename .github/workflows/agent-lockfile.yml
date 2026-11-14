@@ -1,0 +1,30 @@
+name: Agent MCP lockfile regeneration
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "10.18.3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Generate consistent pnpm lockfile
+        run: pnpm install --lockfile-only --no-frozen-lockfile
+      - name: Assert MCP packages are in lockfile
+        run: |
+          grep -q "apps/agent-mcp:" pnpm-lock.yaml
+          grep -q "@modelcontextprotocol/server" pnpm-lock.yaml
+          grep -q "@modelcontextprotocol/node" pnpm-lock.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-os-pnpm-lockfile
+          path: pnpm-lock.yaml
+          retention-days: 3
