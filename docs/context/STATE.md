@@ -32,3 +32,26 @@
 - Added deterministic on-demand `scripts/design-route.mjs` for six needs (strategy, foundation, motion, sections, critique, accessibility); UI/UX Pro Max is the first strategy route. Neither installation nor vendoring occurs automatically.
 - `node --test scripts/*.test.mjs` verified locally after change: **7 passed, 0 failed**; `node scripts/design-route.mjs --need strategy --json` and `--need motion` returned the expected source links.
 - Previous full `pnpm check` remains valid for the compiled UI package inputs; the new CLI/script change was verified with Node tests, not a new full build after local dependency cleanup.
+
+
+## VPS rollout — 2026-11-14 (independent deployment)
+
+**Live public preview**: https://design.menezesdev.tech
+
+Evidence:
+- User-authorized Hostinger VPS `2135319` (`179.236.241.135`) running; no new paid infrastructure.
+- Hostinger hPanel account owning `menezesdev.tech` has DNS `A design -> 179.236.241.135`, TTL 300; record observed in UI and resolved by `1.1.1.1`. At check time `8.8.8.8` still returned negative DNS response (propagation/cache pending).
+- Local build `pnpm check` exit 0: 7 policy/router tests, 10 typecheck/build prereq tasks and 6 build tasks, including catalog and Storybook.
+- Only `apps/catalog/dist` published to `/opt/menezes-design-os/releases/20261114-bcc3788c/dist`; files staged over pinned SSH/SCP. SHA-256 of HTML, CSS, and JS matched between local and VPS:
+  - `index.html`: `7772007eeed70387b224086532f252353a34c077a0be5fa5c56bd1210a6c2b0e`
+  - `assets/index-CaDbDMiQ.css`: `13e720fd4393979faca582364e3f456d925a62de94772730435a0dc16d5b307c`
+  - `assets/index-OY4hJ1P2.js`: `285ea023a93e65e01b810de696b1ff1ab52f13b225f1bc77b8a59fdd7246a571`
+- Hostinger Docker project `menezes-design-os` runs `nginx:1.28-alpine` as `design-os-web`, **healthy**, read-only static mount, no published host port. Joined existing Caddy shared network `menezes-mcp-hub_default`.
+- Scoped host `design.menezesdev.tech` appended to existing Caddyfile, prior file backed up at `/docker/menezes-mcp-https/backups/Caddyfile.pre-design-20261114`. Caddy validation succeeded, reload succeeded; other host routes were not replaced.
+- External `curl --resolve` to HTTPS returned **200**, TLS verification **0**, Caddy via nginx, static JS **200** (`227967` bytes), `X-Robots-Tag: noindex, nofollow`, `robots.txt` disallows indexing. HTTP redirects 308 to HTTPS.
+- Existing `https://mcp.menezesdev.tech/` still returned **HTTP 200**.
+- The GitHub repository, registry contents and Storybook remain PRIVATE/not web served. The preview is PUBLIC; no authentication was added. No production products were modified.
+
+Files for reproducibility: `deploy/compose.yaml`, `deploy/Caddyfile.design`, `deploy/activate-caddy.sh`, `deploy/README.md`.
+
+Remaining before platform maturity DoD: check DNS convergence from multiple resolvers, real browser/mobile visual and accessibility review, independent versioned private distribution plan, candidate consumer pilot and global router PR #67 review/merge. The web preview being live does not mean these gates passed.
