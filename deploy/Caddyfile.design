@@ -1,0 +1,12 @@
+
+# Public preview only. The source registry and repository stay private.
+design.menezesdev.tech {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        X-Frame-Options "DENY"
+        X-Robots-Tag "noindex, nofollow"
+    }
+    reverse_proxy design-os-web:80
+}
