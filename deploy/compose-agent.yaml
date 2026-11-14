@@ -1,0 +1,38 @@
+services:
+  mcp:
+    image: node:24-alpine
+    container_name: design-os-agent-mcp
+    user: "1000:1000"
+    working_dir: /srv
+    command: ["node", "server.cjs"]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    volumes:
+      - /opt/menezes-design-os/agent/current:/srv:ro
+      - /opt/menezes-design-os/private/agent-mcp-token:/run/secrets/design-token:ro
+    environment:
+      DESIGN_OS_TOKEN_FILE: /run/secrets/design-token
+      DESIGN_OS_PUBLIC_HOST: design.menezesdev.tech
+      PORT: "3041"
+    networks:
+      - shared
+    expose:
+      - "3041"
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 60
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3041/healthz',{headers:{Host:'design.menezesdev.tech'}}).then(x=>process.exit(x.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+networks:
+  shared:
+    external: true
+    name: menezes-mcp-hub_default
