@@ -1,0 +1,22 @@
+{
+  "name": "menezes-design-os",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.18.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @menezes-design/catalog dev",
+    "storybook": "pnpm --filter @menezes-design/storybook storybook",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "pnpm test && pnpm typecheck && pnpm build"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.3"
+  }
+}
+

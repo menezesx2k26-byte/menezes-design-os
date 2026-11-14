@@ -1,0 +1,16 @@
+.ds-button {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  border: 1px solid transparent; border-radius: .8rem; padding: .85rem 1.2rem;
+  min-height: 44px; font: 650 .93rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer; transition: transform 160ms cubic-bezier(.23,1,.32,1), background 160ms ease-out, border-color 160ms ease-out;
+}
+.ds-button:hover:not(:disabled) { transform: translateY(-2px); }
+.ds-button:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.ds-button:focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 3px; }
+.ds-button:disabled { opacity: .52; cursor: not-allowed; }
+.ds-button--primary { background: var(--ds-accent); color: var(--ds-on-accent); }
+.ds-button--secondary { background: var(--ds-elevated); border-color: var(--ds-border); color: var(--ds-fg); }
+.ds-button--quiet { background: transparent; color: var(--ds-fg); }
+.ds-panel { background: var(--ds-panel); color: var(--ds-fg); border: 1px solid var(--ds-border); border-radius: var(--ds-radius); }
+@media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:hover:not(:disabled) { transform: none; } .ds-button:active:not(:disabled) { transform: none; } }
+

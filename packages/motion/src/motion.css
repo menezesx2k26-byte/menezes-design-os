@@ -1,0 +1,4 @@
+@keyframes ds-appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.ds-enter { animation: ds-appear 440ms cubic-bezier(.23,1,.32,1) both; }
+@media (prefers-reduced-motion: reduce) { .ds-enter { animation: none; } }
+

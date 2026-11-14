@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "menezes-design-os",
+  "homepage": "https://github.com/menezesx2k26-byte/menezes-design-os",
+  "items": [
+    {
+      "name": "design-button",
+      "type": "registry:ui",
+      "title": "Design Button",
+      "description": "Owned accessible semantic button component. Source-only internal registry entry.",
+      "files": [
+        {
+          "path": "packages/ui/src/DesignButton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/design-button.tsx"
+        }
+      ]
+    }
+  ]
+}
+

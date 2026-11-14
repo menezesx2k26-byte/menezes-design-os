@@ -1,0 +1,26 @@
+{
+  "name": "@menezes-design/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1",
+    "build": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@menezes-design/tokens": "workspace:*",
+    "@menezes-design/ui": "workspace:*",
+    "@menezes-design/blocks": "workspace:*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.0.0",
+    "@storybook/react": "^10.0.0",
+    "storybook": "^10.0.0",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.2.0"
+  }
+}
+

@@ -1,0 +1,13 @@
+{
+  "name": "@menezes-design/motion",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./motion.css": "./src/motion.css"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('motion: CSS ready')\" ",
+    "typecheck": "node -e \"console.log('motion: no types')\" "
+  }
+}
+

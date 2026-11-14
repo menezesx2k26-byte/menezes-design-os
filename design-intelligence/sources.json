@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "policy": "link-only; fetch/update selectively after license and security review; no vendor copy",
+  "sources": [
+    {
+      "name": "UI/UX Pro Max",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "role": "design intelligence; style, palette, typography, UX, stack guidance",
+      "license": "MIT; recheck upstream"
+    },
+    {
+      "name": "React Bits",
+      "repo": "https://github.com/DavidHDev/react-bits",
+      "role": "candidate for animations and visual effects",
+      "license": "MIT with Commons Clause; do not redistribute as a library"
+    },
+    {
+      "name": "21st.dev",
+      "repo": "https://github.com/21st-dev/21st",
+      "role": "candidate sections and composition",
+      "license": "verify per component"
+    },
+    {
+      "name": "shadcn/ui",
+      "repo": "https://github.com/shadcn-ui/ui",
+      "role": "component and registry patterns",
+      "license": "verify upstream and source"
+    },
+    {
+      "name": "GetDesign.md",
+      "url": "https://getdesign.md/",
+      "role": "design references and DESIGN.md inspiration",
+      "license": "reference only; verify each source"
+    },
+    {
+      "name": "Emil Kowalski",
+      "repo": "https://github.com/emilkowalski/skills",
+      "role": "motion and interaction design engineering",
+      "license": "verify before vendoring"
+    },
+    {
+      "name": "Impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "role": "design audit and polish",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Taste Skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "role": "visual composition and design taste",
+      "license": "verify before vendoring"
+    }
+  ]
+}
+

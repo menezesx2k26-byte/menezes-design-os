@@ -1,0 +1,15 @@
+{
+  "name": "@menezes-design/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./themes.css": "./src/themes.css"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('tokens: source exports ready')\" ",
+    "typecheck": "node --check src/index.js"
+  }
+}
+

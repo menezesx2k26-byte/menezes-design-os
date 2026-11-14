@@ -1,3 +1,36 @@
 # Menezes Design OS
 
-Private design system and UI/UX engineering workspace. Initial scaffold; active code lives in subsequent commits.
+Private design-system and design-intelligence monorepo. It supplies reusable **owned** React UI, themes, blocks, motion guidelines, a local catalog, and a source registry. It does **not** merge product repositories or deploy to production.
+
+## Architecture
+- `packages/tokens`: cross-project semantic theme tokens and CSS variables.
+- `packages/ui`: owned, accessible React primitives.
+- `packages/motion`: progressive enhancement with reduced-motion support.
+- `packages/blocks`: composable owned layouts.
+- `apps/catalog`: real Vite/React consumer with a multi-theme preview.
+- `apps/storybook`: component stories (local only).
+- `registry/registry.json`: source registry for owned code (PRIVATE; no anonymous CLI consumption).
+- `design-intelligence/sources.json`: links to upstream specialists; source is NOT vendored.
+- `docs/`: implementation, licenses, and rollout gates.
+
+## Run
+Node 22+, pnpm 10+:
+```sh
+corepack enable
+pnpm install
+pnpm check
+pnpm dev
+pnpm storybook
+```
+
+`pnpm check` runs the source/policy checks, types, and build. No third-party design library is silently installed. External sources are researched and loaded on demand.
+
+## Boundaries
+- **Agent control belongs to** [ops-codex-os](https://github.com/menezesx2k26-byte/ops-codex-os), primarily `frontend-director`; no competing director here.
+- The brand belongs to the consuming product, not the monorepo. Avoid identical-looking products.
+- React Bits, 21st.dev, shadcn, GetDesign.md, UI/UX Pro Max, Emil Kowalski, Impeccable, and Taste are curated **references and candidate integrations**, not dependencies.
+- Do not copy upstream components/skills without separate license/security review.
+- Start consumer rollout with a private sandbox of Currículo Flow; never change deploys/backends/auth/production during design discovery.
+
+See `docs/ARCHITECTURE.md`, `docs/QUALITY_GATES.md`, and `docs/CONSUMPTION.md`.
+
