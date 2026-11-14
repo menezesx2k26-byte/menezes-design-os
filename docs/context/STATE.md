@@ -26,3 +26,9 @@
 - No dependency or third-party license bypass; React Bits' redistribution restrictions require special review.
 - No forced brand identity; products retain design ownership.
 - Do not label AA conformance, visual QA, mobile behavior, remote CI or pilot integration as verified until independently tested.
+
+
+## Post-bootstrap enhancement
+- Added deterministic on-demand `scripts/design-route.mjs` for six needs (strategy, foundation, motion, sections, critique, accessibility); UI/UX Pro Max is the first strategy route. Neither installation nor vendoring occurs automatically.
+- `node --test scripts/*.test.mjs` verified locally after change: **7 passed, 0 failed**; `node scripts/design-route.mjs --need strategy --json` and `--need motion` returned the expected source links.
+- Previous full `pnpm check` remains valid for the compiled UI package inputs; the new CLI/script change was verified with Node tests, not a new full build after local dependency cleanup.
