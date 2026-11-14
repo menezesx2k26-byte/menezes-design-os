@@ -130,3 +130,10 @@ The user's authoritative goal changed from repo showcase to **usable tools for c
 **GitHub recovery:** source files, service scripts, Docker/Caddy config, tests and documentation committed to private `menezesx2k26-byte/menezes-design-os`. The new MCP workspace required a newer pnpm lockfile. GitHub Actions recovered it from a same-repository temporary draft PR; the generated 87,934-byte lockfile was applied directly to `main` in commit `79210235408213e3708b4459511b0bc7531fa524`, with MCP dependencies verified. Temporary draft PR #1 was closed **unmerged** because it contained a temporary write-permission workflow. Main retained read-only action permission. Remote main CI after that change requires separate verification.
 
 **Remaining/limits:** site is not Git repo viewer or live editing IDE; source code remains private. Agent tools are read-only; agents still implement changes using their own repo tools. Codex verified; Antigravity in-app discovery still pending. GitHub-to-VPS automated CD is not configured. Full independent accessibility testing and a consumer pilot are separate project gates.
+
+
+### CI clean-runner confirmation — 2026-11-14
+
+GitHub Actions workflow `design-os-ci`, run ID `43654427428`, completed **success** against latest main contents plus a disposable read-only PR diff. Steps `pnpm install --frozen-lockfile` and `pnpm check` both completed **success** on a clean GitHub-hosted runner. The auxiliary `Agent MCP lockfile regeneration` run `43654427417` also completed success. Verification PR #2 was closed **unmerged** after capturing this evidence. The recovered lockfile is already committed on main as `79210235408213e3708b4459511b0bc7531fa524`. Temporary recovery PR #1 was likewise closed unmerged to avoid promoting a workflow with elevated permissions.
+
+Caveat: this proves the tested commit contents via CI, not automatic VPS deployment or live Antigravity UI discovery. The deployed MCP v2 artifact was separately tested on the VPS; GitHub→VPS CD remains manual.
