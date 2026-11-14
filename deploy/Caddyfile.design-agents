@@ -1,0 +1,17 @@
+# Existing public static preview is secondary; MCP requires a private bearer token.
+design.menezesdev.tech {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        X-Frame-Options "DENY"
+        X-Robots-Tag "noindex, nofollow"
+    }
+    @design_agent_api path /mcp /agent.json /healthz
+    handle @design_agent_api {
+        reverse_proxy design-os-agent-mcp:3041
+    }
+    handle {
+        reverse_proxy design-os-web:80
+    }
+}
