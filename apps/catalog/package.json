@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node ../../scripts/generate-portal-manifest.mjs",
+    "prebuild": "node ../../scripts/generate-portal-manifest.mjs",
+    "pretypecheck": "node ../../scripts/generate-portal-manifest.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
