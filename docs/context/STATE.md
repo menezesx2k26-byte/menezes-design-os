@@ -96,3 +96,18 @@ User requested integrating the monorepo into the existing `design.menezesdev.tec
 - Outstanding platform gates: authenticated versioned package distribution, consumer pilot, comprehensive a11y/contrast/visual testing, CI remote confirmation, and global frontend director PR #67 merge/review.
 
 This note is the durable project checkpoint for future work.
+
+## Final integrated portal QA — 2026-11-14
+
+The integrated portal's semantic/mobile UX was hardened after the first promotion:
+- Mobile horizontal navigation now scrolls the active tab into view when changing routes inside the app; confirmed `#/architecture` is visible at the right end and returning in-app to `#/overview` resets nav scroll to zero at 390px.
+- Skip-to-content link now focuses main content without mutating hash route, avoiding an unintended reset to Overview.
+- `EditorialHero` now uses React `useId()` for unique `aria-labelledby` ids and supports `headingLevel=2` in nested demo to avoid duplicate page h1.
+- `pnpm check` passed: 9 policy/manifest tests, 10 Turbo typecheck/build dependency tasks, and 6 workspace builds, including Storybook and catalog.
+- Final source commits `d07372d1c89ff74a077c126284eb28474fec170b`, `9affff5395eaf4f8d7477ec2236466e7bfcff8ea`, `e6928d5ba4c3f52a68063f4b0d8f684da496729c`, `146ac4116964f10367946c569443393d68168419`.
+- Final immutable VPS release `20261114-146ac411` promoted by scoped rollback-capable script, exit 0, with local↔VPS SHA256 matched for HTML, CSS and JS. The prior release remains available.
+- External verification: active release symlink `/opt/menezes-design-os/releases/20261114-146ac411/dist`, Docker health `healthy`, Caddy validates, HTTPS portal `200` with TLS verification 0, and unrelated MCP/SEO HTTPS endpoints `200`.
+- Real browser mobile width 390 equals document width 390; five route navigation views were exercised; component click counter increments, Civic theme works, eight source references include UI/UX Pro Max and Taste, architecture lists actual packages; no browser console errors.
+- Full browser reload may preserve the horizontal scroll position of mobile navigation from previous history; in-app navigation behavior is verified. Future micro-polish can force initial active tab into view after page restoration.
+
+The site remains an intentionally public **compiled portal**, not an editable web IDE, private source browser or anonymous registry. **Automated GitHub → VPS sync is still NOT configured**; GitHub deploy credentials/pipeline are outside this gate. Manual promotion is reproducible through `deploy/`. Keep this statement explicit in subsequent reports.
