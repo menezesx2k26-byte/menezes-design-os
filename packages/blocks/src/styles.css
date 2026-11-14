@@ -1,7 +1,7 @@
 .ds-hero { position: relative; isolation: isolate; padding: clamp(2rem, 7vw, 5rem) 0 2rem; max-width: 960px; }
 .ds-hero::before { content: ""; position: absolute; top: 0; left: -15%; width: 42rem; height: 25rem; background: radial-gradient(ellipse at center, var(--ds-glow), transparent 70%); opacity: .22; filter: blur(50px); z-index: -1; pointer-events: none; }
 .ds-hero-eyebrow { display: inline-flex; font: 750 .73rem/1 ui-sans-serif,system-ui,sans-serif; text-transform: uppercase; letter-spacing: .19em; color: var(--ds-accent); }
-.ds-hero h1 { font: 650 clamp(3rem, 8vw, 6.8rem)/.99 var(--ds-font); letter-spacing: -.055em; margin: 1.4rem 0 1.4rem; max-width: 12ch; text-wrap: balance; }
+.ds-hero h1, .ds-hero h2 { font: 650 clamp(3rem, 8vw, 6.8rem)/.99 var(--ds-font); letter-spacing: -.055em; margin: 1.4rem 0 1.4rem; max-width: 12ch; text-wrap: balance; }
 .ds-hero p { color: var(--ds-muted); max-width: 50rem; font-size: clamp(1.02rem, 2vw, 1.23rem); line-height: 1.7; }
 .ds-hero-actions { margin-top: 2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; }
 .ds-hero-note { color: var(--ds-muted); font-size: .82rem; }
