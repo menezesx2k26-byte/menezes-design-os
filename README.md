@@ -1,54 +1,41 @@
-# Menezes Design OS
+# Menezes Design OS — Agent Tools
 
-## Portal integrado (live)
+**Ferramentas reais para Codex, Antigravity e outros agentes, não um showroom de repositórios.**
 
-**https://design.menezesdev.tech** now runs the **compiled catalog workspace** as an integrated five-section platform with semantic hash navigation: Overview, Components, Themes, Intelligence, Architecture.
+## MCP operacional
 
-At build time `scripts/generate-portal-manifest.mjs` reads the actual six workspace package manifests, `packages/tokens`, `design-intelligence/sources.json`, `registry/registry.json`, and `scripts/design-route.mjs` to generate `apps/catalog/src/generated/system.json`. The React portal imports live `@menezes-design/ui` and `@menezes-design/blocks` components, not screenshots. `pnpm check` tests source-bound metadata and package builds.
+- Endpoint protegido: **https://design.menezesdev.tech/mcp** (MCP Streamable HTTP, bearer obrigatório).
+- Descoberta pública sem segredos: **https://design.menezesdev.tech/agent.json**.
+- Alternativa verificada: **MCP stdio por SSH de comando forçado**, sem token HTTP no cliente.
+- VPS existente Hostinger `2135319`; container `design-os-agent-mcp`, isolado do catálogo.
+- As sete ferramentas são `design_route`, `design_tokens`, `design_catalog`, `design_component`, `design_quality_audit`, `design_quality_criteria` e `design_plan`.
+- Cada operação usa dados reais dos arquivos de tokens, componentes e fontes do monorepo, empacotados no release.
+- As referências UI/UX Pro Max, React Bits, 21st.dev, shadcn, GetDesign.md, Emil Kowalski, Impeccable e Taste Skill **não foram instaladas em massa**. São fontes roteadas sob demanda, sujeitas a compatibilidade/licenças.
 
-Production remains the existing VPS static artifact deployment, without public registry, Storybook or repository source access. **Changes to main are not yet auto-deployed**: the reviewed release is built and promoted to VPS manually with `deploy/promote-release.sh`, backed by immutable releases and rollback. See `docs/context/STATE.md` for actual verified release and status.
+Leia **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)** para conectar agentes e operar o serviço.
 
-## Live preview
+## Responsabilidades
 
-[design.menezesdev.tech](https://design.menezesdev.tech) — public static catalog hosted on the existing Hostinger VPS. Source registry, Storybook, and repository remain private. Deployment/rollback: [`deploy/README.md`](deploy/README.md). Current verified release: `20261114-acbbb795`.
+`ops-codex-os/skills/frontend-director` mantém a autoridade global de orquestração. O Design OS é a fonte subordinada de ferramentas e componentes próprios. O serviço é **read-only**: não executa comandos arbitrários, não altera repositórios nem implanta projetos de terceiros. Os agentes fazem a implementação nos seus próprios ambientes usando as informações obtidas.
 
-Private design-system and design-intelligence monorepo. It supplies reusable **owned** React UI, themes, blocks, motion guidelines, a local catalog, and a source registry. It does **not** merge product repositories or deploy to production.
+## Workspaces
 
-## Architecture
-- `packages/tokens`: cross-project semantic theme tokens and CSS variables.
-- `packages/ui`: owned, accessible React primitives.
-- `packages/motion`: progressive enhancement with reduced-motion support.
-- `packages/blocks`: composable owned layouts.
-- `apps/catalog`: real Vite/React consumer with a multi-theme preview.
-- `apps/storybook`: component stories (local only).
-- `registry/registry.json`: source registry for owned code (PRIVATE; no anonymous CLI consumption).
-- `design-intelligence/sources.json`: links to upstream specialists; source is NOT vendored.
-- `docs/`: implementation, licenses, and rollout gates.
+- `apps/agent-mcp`: transportes HTTP autenticado e stdio restrito;
+- `packages/tokens`, `packages/ui`, `packages/motion`, `packages/blocks`: fontes originais;
+- `apps/catalog`: página demonstrativa secundária disponível em `https://design.menezesdev.tech`;
+- `apps/storybook`: documentação de desenvolvimento privada;
+- `scripts/generate-agent-manifest.mjs`: snapshot fonte-derivado das ferramentas;
+- `registry/`: manifestos privados de código próprio.
 
-## Run
-Node 22+, pnpm 10+:
+## Validação
+
 ```sh
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm check
-pnpm dev
-pnpm storybook
-```
-
-On-demand reference lookup (no automatic installation):
-```sh
 pnpm design:route --need strategy
-pnpm design:route --need motion --json
 ```
 
-`pnpm check` runs the source/policy checks, types, and build. No third-party design library is silently installed. External sources are researched and loaded on demand.
+Releases da VPS ficam em `/opt/menezes-design-os/agent/releases/`, com `current` reversível e `deploy/promote-agent-release.sh`. O catálogo tem deploy independente. **Não existe atualização automática GitHub→VPS.**
 
-## Boundaries
-- **Agent control belongs to** [ops-codex-os](https://github.com/menezesx2k26-byte/ops-codex-os), primarily `frontend-director`; no competing director here.
-- The brand belongs to the consuming product, not the monorepo. Avoid identical-looking products.
-- React Bits, 21st.dev, shadcn, GetDesign.md, UI/UX Pro Max, Emil Kowalski, Impeccable, and Taste are curated **references and candidate integrations**, not dependencies.
-- Do not copy upstream components/skills without separate license/security review.
-- Start consumer rollout with a private sandbox of Currículo Flow; never change deploys/backends/auth/production during design discovery.
-
-See `docs/ARCHITECTURE.md`, `docs/QUALITY_GATES.md`, and `docs/CONSUMPTION.md`.
-
+Para o estado verificável, consulte `docs/context/STATE.md` e `docs/AGENT_MCP.md`. O repositório GitHub e o Storybook são privados. Nenhum token ou chave SSH privada deve ser commitado.
