@@ -1,5 +1,13 @@
 # Menezes Design OS
 
+## Portal integrado (live)
+
+**https://design.menezesdev.tech** now runs the **compiled catalog workspace** as an integrated five-section platform with semantic hash navigation: Overview, Components, Themes, Intelligence, Architecture.
+
+At build time `scripts/generate-portal-manifest.mjs` reads the actual six workspace package manifests, `packages/tokens`, `design-intelligence/sources.json`, `registry/registry.json`, and `scripts/design-route.mjs` to generate `apps/catalog/src/generated/system.json`. The React portal imports live `@menezes-design/ui` and `@menezes-design/blocks` components, not screenshots. `pnpm check` tests source-bound metadata and package builds.
+
+Production remains the existing VPS static artifact deployment, without public registry, Storybook or repository source access. **Changes to main are not yet auto-deployed**: the reviewed release is built and promoted to VPS manually with `deploy/promote-release.sh`, backed by immutable releases and rollback. See `docs/context/STATE.md` for actual verified release and status.
+
 ## Live preview
 
 [design.menezesdev.tech](https://design.menezesdev.tech) — public static catalog hosted on the existing Hostinger VPS. Source registry, Storybook, and repository remain private. Deployment/rollback: [`deploy/README.md`](deploy/README.md). Current verified release: `20261114-acbbb795`.
