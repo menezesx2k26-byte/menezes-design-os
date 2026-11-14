@@ -71,3 +71,28 @@ The first attempted promotion reverted automatically because the healthcheck int
 **Current production preview release:** `/opt/menezes-design-os/releases/20261114-acbbb795/dist`, verified as the actual `current` symlink. Container `design-os-web` **healthy**; Caddy configuration **valid**. External HTTPS `200` with certificate validation result `0`; new JS returns `200`, 227963 bytes. Existing `mcp.menezesdev.tech` still returns `200`. Both `1.1.1.1` and `8.8.8.8` DNS resolvers now return `179.236.241.135`. Public Playwright browser loaded the site, changed the theme, and showed zero console errors.
 
 Rollback source release `20261114-bcc3788c` was retained. No other product deploy or Caddy route was replaced. Registry and Storybook remain private.
+
+## Integrated portal promotion — 2026-11-14
+
+User requested integrating the monorepo into the existing `design.menezesdev.tech` domain, replacing the previous simple static showcase with a source-derived platform.
+
+### Verified implementation
+- `apps/catalog/src/main.tsx` now has five navigable hash routes: `/#/overview`, `/#/components`, `/#/themes`, `/#/intelligence`, `/#/architecture`.
+- Portal uses the **actual** `@menezes-design/ui` and `@menezes-design/blocks` modules; button click counter and UI variant selection are interactive, and theme switching uses `@menezes-design/tokens`.
+- `scripts/generate-portal-manifest.mjs` generates `apps/catalog/src/generated/system.json` from real workspace `package.json` files, token definitions, curated links, registry metadata, and the design routing table. `predev`, `prebuild`, and `pretypecheck` regenerate metadata. No private files, binaries or secrets are exported.
+- `scripts/portal-manifest.test.mjs` checks real workspace counts and privacy invariants.
+- Local `pnpm test`: **9/9 passed**; `pnpm --filter @menezes-design/catalog build`: **passed** (Vite static assets).
+- Immutable VPS release `/opt/menezes-design-os/releases/20261114-118ac96b/dist` staged via pinned SSH/SCP; local and remote SHA-256 matched for HTML, CSS and JS.
+- `deploy/promote-release.sh` exit 0 returned `RELEASE_PROMOTED=20261114-118ac96b`.
+- VPS `current` symlink verified pointing to that release; Docker `design-os-web` **healthy**, Caddy config **valid**; public `https://design.menezesdev.tech` returned HTTP 200 with valid TLS.
+- Real remote browser Playwright: portal loaded with Portuguese title, mobile 390px had document width 390px, components navigation worked, button click counter changed to 1, Themes/Civic selection changed `data-design-theme` to `civic`, Intelligence listed UI/UX Pro Max and Taste, Architecture listed workspaces, and browser console had zero errors.
+- Existing `https://mcp.menezesdev.tech/` and `https://seo.menezesdev.tech/` remained HTTP 200.
+
+### Scope and constraints
+- Only **compiled public portal** is exposed on domain; private repository source, private registry, and Storybook are still **not** exposed, by design.
+- The external integrations catalog lists **references**, not installed runtime packages or synchronized third-party source code.
+- Continuous deployment from GitHub to VPS is **not configured**. New source commits require an explicit build/promotion. Do not claim automatic sync.
+- Previous immutable release `20261114-acbbb795` remains available for rollback.
+- Outstanding platform gates: authenticated versioned package distribution, consumer pilot, comprehensive a11y/contrast/visual testing, CI remote confirmation, and global frontend director PR #67 merge/review.
+
+This note is the durable project checkpoint for future work.
