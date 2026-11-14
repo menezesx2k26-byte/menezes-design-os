@@ -17,7 +17,7 @@ function App() {
     <div className="site-wrap">
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Menezes Design OS - início"><span className="brand-icon" aria-hidden="true">✳</span><span>menezes<span className="brand-light">/design-os</span></span></a>
-        <span className="status"><span className="status-dot" aria-hidden="true"/> PRIVATE WORKSPACE • V0.1</span>
+        <span className="status"><span className="status-dot" aria-hidden="true"/> DESIGN SYSTEM • V0.1</span>
       </header>
       <nav aria-label="Trocar identidade visual" className="themes">
         <div className="themes-lead"><span className="micro-heading">SISTEMAS VISUAIS</span><p>Uma base. Identidades distintas.</p></div>
