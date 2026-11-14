@@ -23,6 +23,12 @@ pnpm dev
 pnpm storybook
 ```
 
+On-demand reference lookup (no automatic installation):
+```sh
+pnpm design:route --need strategy
+pnpm design:route --need motion --json
+```
+
 `pnpm check` runs the source/policy checks, types, and build. No third-party design library is silently installed. External sources are researched and loaded on demand.
 
 ## Boundaries
