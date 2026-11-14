@@ -1,5 +1,9 @@
 # Menezes Design OS
 
+## Live preview
+
+[design.menezesdev.tech](https://design.menezesdev.tech) — public static catalog hosted on the existing Hostinger VPS. Source registry, Storybook, and repository remain private. Deployment/rollback: [`deploy/README.md`](deploy/README.md). Current verified release: `20261114-acbbb795`.
+
 Private design-system and design-intelligence monorepo. It supplies reusable **owned** React UI, themes, blocks, motion guidelines, a local catalog, and a source registry. It does **not** merge product repositories or deploy to production.
 
 ## Architecture
