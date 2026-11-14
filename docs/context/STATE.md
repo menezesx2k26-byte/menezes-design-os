@@ -111,3 +111,22 @@ The integrated portal's semantic/mobile UX was hardened after the first promotio
 - Full browser reload may preserve the horizontal scroll position of mobile navigation from previous history; in-app navigation behavior is verified. Future micro-polish can force initial active tab into view after page restoration.
 
 The site remains an intentionally public **compiled portal**, not an editable web IDE, private source browser or anonymous registry. **Automated GitHub → VPS sync is still NOT configured**; GitHub deploy credentials/pipeline are outside this gate. Manual promotion is reproducible through `deploy/`. Keep this statement explicit in subsequent reports.
+
+
+## Agent-tools mission — live MCP (2026-11-14)
+
+The user's authoritative goal changed from repo showcase to **usable tools for coding agents**. The public catalog is secondary. The Design OS is now an MCP service for agents.
+
+**Live VPS:** Hostinger 2135319 (`179.236.241.135`), domain `https://design.menezesdev.tech/mcp`, discovery `/agent.json`. Dedicated `design-os-agent-mcp` container running Node24 Alpine; TCP 3041 only internal on existing Caddy network. Current verified release `/opt/menezes-design-os/agent/releases/20261114-mcp-v2` via symlink `agent/current`. Previous `20261114-mcp-v1` retained. Static portal separate, no product deployment or DNS cutover.
+
+**Seven actual read-only MCP tools:** `design_route`, `design_tokens`, `design_catalog`, `design_component`, `design_quality_audit`, `design_quality_criteria`, `design_plan`. All source-derived, no foreign library vendoring. HTTP endpoint enforces private bearer stored only on VPS under `/opt/menezes-design-os/private/agent-mcp-token`, Host/Origin checks, timing-safe compare, payload/rate bounds. Caddy stanza exclusively routes `/mcp`, `/agent.json`, `/healthz` and retains static site for other paths. Caddy backup `/docker/menezes-mcp-https/backups/Caddyfile.pre-agent-mcp-20261114`.
+
+**Evidence:** local `pnpm check` passed with 12/12 node tests and seven workspace builds (including MCP and Storybook) before v2 compilation; server and stdio bundles transferred to VPS with matching SHA256, v2 promote script exit 0. VPS container healthy. Remote HTTPS `/agent.json` 200 with tool list, unauthenticated `/mcp` 401, and authenticated real remote `deploy/smoke-agent.mjs` inside container returned PASS with MCP initialize, tools/list, two tools/call, and hostile-origin 403. HTTPS static portal 200 with valid TLS. No secret value committed.
+
+**Codex local integration (Pichau PC):** a restricted `designmcp` Unix SSH principal is locked to `docker exec -i design-os-agent-mcp node /srv/stdio.cjs`; key `~/.ssh/design_os_mcp_limited_20261114` is only a limited forced-command key with pinned VPS host key. `codex mcp add menezes-design-os -- ssh.exe ...` returned success, `codex mcp get` displayed enabled stdio config. End-to-end independent SSH MCP JSON-RPC validation: `INIT=menezes-design-os`, `TOOL_COUNT=7`, real route tool call true, exit 0.
+
+**Antigravity:** config at `~/.gemini/config/mcp_config.json` populated with same restricted SSH args and backed up under `.backup-20261114`. JSON structure confirmed, but **no in-app tool discovery was verified**; do not claim app integration fully operational until validated from within that client.
+
+**GitHub recovery:** source files, service scripts, Docker/Caddy config, tests and documentation committed to private `menezesx2k26-byte/menezes-design-os`. The new MCP workspace required a newer pnpm lockfile. GitHub Actions recovered it from a same-repository temporary draft PR; the generated 87,934-byte lockfile was applied directly to `main` in commit `79210235408213e3708b4459511b0bc7531fa524`, with MCP dependencies verified. Temporary draft PR #1 was closed **unmerged** because it contained a temporary write-permission workflow. Main retained read-only action permission. Remote main CI after that change requires separate verification.
+
+**Remaining/limits:** site is not Git repo viewer or live editing IDE; source code remains private. Agent tools are read-only; agents still implement changes using their own repo tools. Codex verified; Antigravity in-app discovery still pending. GitHub-to-VPS automated CD is not configured. Full independent accessibility testing and a consumer pilot are separate project gates.
