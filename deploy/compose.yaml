@@ -1,0 +1,27 @@
+services:
+  web:
+    image: nginx:1.28-alpine
+    container_name: design-os-web
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=16m
+      - /var/run:size=2m
+      - /tmp:size=8m
+    volumes:
+      - /opt/menezes-design-os/current:/usr/share/nginx/html:ro
+    expose:
+      - "80"
+    networks:
+      - design_shared
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  design_shared:
+    external: true
+    name: menezes-mcp-hub_default
