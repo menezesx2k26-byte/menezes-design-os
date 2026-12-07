@@ -15,8 +15,10 @@ export const routes = Object.freeze({
 export function resolveRoute(need) {
   if (!Object.hasOwn(routes, need)) throw new Error("Unknown need: " + need);
   return routes[need].map(name => {
-    const source = sources.find(source => source.name === name);
-    if (!source) throw new Error("Unresolved source: " + name);
+    const matches = sources.filter(source => source.name === name);
+    if (matches.length === 0) throw new Error("Unresolved source: " + name);
+    if (matches.length > 1) throw new Error("Ambiguous source: " + name);
+    const [source] = matches;
     return { name, url: source.repo ?? source.url, role: source.role, license: source.license };
   });
 }
