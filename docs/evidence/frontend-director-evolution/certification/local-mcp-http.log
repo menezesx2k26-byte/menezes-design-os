@@ -1,0 +1,9 @@
+Loopback unauthenticated request denied: HTTP 401
+design_route: authenticated local call PASS
+design_tokens: authenticated local call PASS
+design_catalog: authenticated local call PASS
+design_component: authenticated local call PASS
+design_quality_audit: authenticated local call PASS
+design_quality_criteria: authenticated local call PASS
+design_plan: authenticated local call PASS
+Scope: local loopback, generated ephemeral credential, 7/7, no production request

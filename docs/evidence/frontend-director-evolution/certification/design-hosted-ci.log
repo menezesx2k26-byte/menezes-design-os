@@ -1,0 +1,20 @@
+Run: 47748411277
+Job: 146395408526 (synthetic merge)
+2026-12-07T04:19:08.8824239Z Verified checkout target default: d4e73903dc7acf2d9a10503237016c15531ebd23
+2026-12-07T04:19:10.4942797Z node: v22.23.5
+2026-12-07T04:19:10.9537769Z Network-interface enumeration available
+2026-12-07T04:19:14.4299937Z # tests 21
+2026-12-07T04:19:14.4300227Z # pass 21
+2026-12-07T04:19:22.9657920Z  Tasks:    11 successful, 11 total
+2026-12-07T04:19:32.5789459Z └  Storybook build completed successfully
+2026-12-07T04:19:32.5790261Z  Tasks:    7 successful, 7 total
+
+Job: 146395408766 (exact pull request head)
+2026-12-07T04:19:08.6798773Z Verified checkout target head: 0194ef0749044d41f5ed0a2101ae55cd9bb41e4c
+2026-12-07T04:19:11.4342079Z node: v22.23.5
+2026-12-07T04:19:12.2939449Z Network-interface enumeration available
+2026-12-07T04:19:17.3105700Z # tests 21
+2026-12-07T04:19:17.3106137Z # pass 21
+2026-12-07T04:19:27.9025932Z  Tasks:    11 successful, 11 total
+2026-12-07T04:19:37.6454765Z └  Storybook build completed successfully
+2026-12-07T04:19:37.6456276Z  Tasks:    7 successful, 7 total
