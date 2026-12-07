@@ -1,0 +1,207 @@
+{
+  "browser": "149.0.7827.0",
+  "dpr": 1,
+  "height": 900,
+  "reducedMotion": "reduce",
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "states": {
+    "390/overview": {
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "Design quevira sistema.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": " O SISTEMA POR TRÁS DAS INTERFACESONE SOURCE. MULTIPLE IDENTITIES.Design quevira sistema.Um espaço conectado ao monorepo: componentes reais, tokens compartilhados, referências de design e decisões verificáveis. Cada produto mantém a própria identidade.Explorar componentes ↗Conhecer a estrutura →FOUNDATIONDESIGN KIT✳UI / UX202606WORKSPACES04IDENTIDADES08FONTES CURADAS01ITENS NO REGISTRYECOSSISTEMA / 01Um fluxo, não oito ferramentas isoladas.Ver especialistas ↗01 / ESTRATÉGIA✦DefinirDireção visual com UI/UX Pro Max, referências e identidade própria.02 / CONSTRUIR▦ImplementarTokens, UI, blocos e movimento compartilhados entre projetos compatíveis.03 / VALIDAR◎VerificarCrítica visual, testes de build, acessibilidade e desempenho sem alegações fictícias.ARQUITETURA REUTILIZÁVELComponentes compartilhados.Produtos independentes.O Design OS fornece uma base. As aplicações preservam seus próprios repositórios e deploys.Ver arquitetura ↗",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "390/components": {
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "Componentesem funcionamento.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "UI LIBRARY / WORKSPACE REALComponentesem funcionamento.Estes exemplos importam código dos pacotes do monorepo. Não são imagens ou mockups de bibliotecas externas.01 / DESIGN BUTTONINTERATIVOEscolha uma varianteprimarysecondaryquietTestar interação ↗Cliques: 1Reiniciar contador02 / DESIGN PANELTOKENS SEMÂNTICOSCONTENT SURFACEConsistência, sem rigidez.Uma superfície que responde ao tema sem alterar o componente.SurfaceBorderRadius03 / BLOCKSSeções compostas.EDITORIAL HERO / COMPONENTE REALEstrutura para criar algo único.O pacote de blocos importa o botão do pacote UI. O tema controla a identidade sem duplicar componentes.Testar ação↗Design verificável, não decoração automática.EXEMPLO DE IMPORTAÇÃOCopiar ⧉import { DesignButton, DesignPanel } from \"@menezes-design/ui\";O uso em outros repositórios exige distribuição versionada e autenticação. O registry de origem não foi aberto ao público.",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": [
+        "scrollable-region-focusable: pre"
+      ]
+    },
+    "390/atelier": {
+      "width": 390,
+      "scrollWidth": 390,
+      "title": "Uma base.Quatro identidades.",
+      "theme": "atelier",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "TOKENS / DESIGN LANGUAGEUma base.Quatro identidades.Alterne o tema e veja os mesmos componentes herdarem uma linguagem visual diferente. Os valores vêm diretamente do pacote de tokens.ORBITEXPLORAR ↗Orbit / TecnologiaATELIERSELECIONADO ↗Atelier / EditorialCIVICEXPLORAR ↗Civic / TrabalhoRITUALEXPLORAR ↗Ritual / EducaçãoLIVE TOKEN INSPECTORTokens que respondem.--ds-bgCSS variable--ds-panelCSS variable--ds-fgCSS variable--ds-mutedCSS variable--ds-borderCSS variable--ds-accentCSS variable--ds-on-accentCSS variable--ds-glowCSS variable--ds-focusCSS variable",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "768/overview": {
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "Design quevira sistema.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": " O SISTEMA POR TRÁS DAS INTERFACESONE SOURCE. MULTIPLE IDENTITIES.Design quevira sistema.Um espaço conectado ao monorepo: componentes reais, tokens compartilhados, referências de design e decisões verificáveis. Cada produto mantém a própria identidade.Explorar componentes ↗Conhecer a estrutura →FOUNDATIONDESIGN KIT✳UI / UX202606WORKSPACES04IDENTIDADES08FONTES CURADAS01ITENS NO REGISTRYECOSSISTEMA / 01Um fluxo, não oito ferramentas isoladas.Ver especialistas ↗01 / ESTRATÉGIA✦DefinirDireção visual com UI/UX Pro Max, referências e identidade própria.02 / CONSTRUIR▦ImplementarTokens, UI, blocos e movimento compartilhados entre projetos compatíveis.03 / VALIDAR◎VerificarCrítica visual, testes de build, acessibilidade e desempenho sem alegações fictícias.ARQUITETURA REUTILIZÁVELComponentes compartilhados.Produtos independentes.O Design OS fornece uma base. As aplicações preservam seus próprios repositórios e deploys.Ver arquitetura ↗",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "768/components": {
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "Componentesem funcionamento.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "UI LIBRARY / WORKSPACE REALComponentesem funcionamento.Estes exemplos importam código dos pacotes do monorepo. Não são imagens ou mockups de bibliotecas externas.01 / DESIGN BUTTONINTERATIVOEscolha uma varianteprimarysecondaryquietTestar interação ↗Cliques: 1Reiniciar contador02 / DESIGN PANELTOKENS SEMÂNTICOSCONTENT SURFACEConsistência, sem rigidez.Uma superfície que responde ao tema sem alterar o componente.SurfaceBorderRadius03 / BLOCKSSeções compostas.EDITORIAL HERO / COMPONENTE REALEstrutura para criar algo único.O pacote de blocos importa o botão do pacote UI. O tema controla a identidade sem duplicar componentes.Testar ação↗Design verificável, não decoração automática.EXEMPLO DE IMPORTAÇÃOCopiar ⧉import { DesignButton, DesignPanel } from \"@menezes-design/ui\";O uso em outros repositórios exige distribuição versionada e autenticação. O registry de origem não foi aberto ao público.",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": [
+        "scrollable-region-focusable: pre"
+      ]
+    },
+    "768/atelier": {
+      "width": 768,
+      "scrollWidth": 768,
+      "title": "Uma base.Quatro identidades.",
+      "theme": "atelier",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "TOKENS / DESIGN LANGUAGEUma base.Quatro identidades.Alterne o tema e veja os mesmos componentes herdarem uma linguagem visual diferente. Os valores vêm diretamente do pacote de tokens.ORBITEXPLORAR ↗Orbit / TecnologiaATELIERSELECIONADO ↗Atelier / EditorialCIVICEXPLORAR ↗Civic / TrabalhoRITUALEXPLORAR ↗Ritual / EducaçãoLIVE TOKEN INSPECTORTokens que respondem.--ds-bgCSS variable--ds-panelCSS variable--ds-fgCSS variable--ds-mutedCSS variable--ds-borderCSS variable--ds-accentCSS variable--ds-on-accentCSS variable--ds-glowCSS variable--ds-focusCSS variable",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "1440/overview": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "Design quevira sistema.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": " O SISTEMA POR TRÁS DAS INTERFACESONE SOURCE. MULTIPLE IDENTITIES.Design quevira sistema.Um espaço conectado ao monorepo: componentes reais, tokens compartilhados, referências de design e decisões verificáveis. Cada produto mantém a própria identidade.Explorar componentes ↗Conhecer a estrutura →FOUNDATIONDESIGN KIT✳UI / UX202606WORKSPACES04IDENTIDADES08FONTES CURADAS01ITENS NO REGISTRYECOSSISTEMA / 01Um fluxo, não oito ferramentas isoladas.Ver especialistas ↗01 / ESTRATÉGIA✦DefinirDireção visual com UI/UX Pro Max, referências e identidade própria.02 / CONSTRUIR▦ImplementarTokens, UI, blocos e movimento compartilhados entre projetos compatíveis.03 / VALIDAR◎VerificarCrítica visual, testes de build, acessibilidade e desempenho sem alegações fictícias.ARQUITETURA REUTILIZÁVELComponentes compartilhados.Produtos independentes.O Design OS fornece uma base. As aplicações preservam seus próprios repositórios e deploys.Ver arquitetura ↗",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "1440/components": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "Componentesem funcionamento.",
+      "theme": "orbit",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "UI LIBRARY / WORKSPACE REALComponentesem funcionamento.Estes exemplos importam código dos pacotes do monorepo. Não são imagens ou mockups de bibliotecas externas.01 / DESIGN BUTTONINTERATIVOEscolha uma varianteprimarysecondaryquietTestar interação ↗Cliques: 1Reiniciar contador02 / DESIGN PANELTOKENS SEMÂNTICOSCONTENT SURFACEConsistência, sem rigidez.Uma superfície que responde ao tema sem alterar o componente.SurfaceBorderRadius03 / BLOCKSSeções compostas.EDITORIAL HERO / COMPONENTE REALEstrutura para criar algo único.O pacote de blocos importa o botão do pacote UI. O tema controla a identidade sem duplicar componentes.Testar ação↗Design verificável, não decoração automática.EXEMPLO DE IMPORTAÇÃOCopiar ⧉import { DesignButton, DesignPanel } from \"@menezes-design/ui\";O uso em outros repositórios exige distribuição versionada e autenticação. O registry de origem não foi aberto ao público.",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    },
+    "1440/atelier": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "Uma base.Quatro identidades.",
+      "theme": "atelier",
+      "assets": [],
+      "logos": [
+        [
+          "✳menezes/design-os",
+          "#/overview"
+        ]
+      ],
+      "protectedCopy": "TOKENS / DESIGN LANGUAGEUma base.Quatro identidades.Alterne o tema e veja os mesmos componentes herdarem uma linguagem visual diferente. Os valores vêm diretamente do pacote de tokens.ORBITEXPLORAR ↗Orbit / TecnologiaATELIERSELECIONADO ↗Atelier / EditorialCIVICEXPLORAR ↗Civic / TrabalhoRITUALEXPLORAR ↗Ritual / EducaçãoLIVE TOKEN INSPECTORTokens que respondem.--ds-bgCSS variable--ds-panelCSS variable--ds-fgCSS variable--ds-mutedCSS variable--ds-borderCSS variable--ds-accentCSS variable--ds-on-accentCSS variable--ds-glowCSS variable--ds-focusCSS variable",
+      "fontImports": [
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      ],
+      "violations": []
+    }
+  },
+  "failures": [
+    {
+      "label": "390: all five destinations initially visible without lateral scrolling",
+      "message": "[[16,104.53125,0,390],[110.53125,214.625,0,390],[220.625,314.265625,0,390],[320.265625,414.109375,0,390],[420.109375,512.71875,0,390]]"
+    }
+  ],
+  "performance": [
+    {
+      "run": 1,
+      "lcp": 76,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "lcp": 68,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "lcp": 72,
+      "cls": 0
+    }
+  ],
+  "medians": {
+    "lcp": 72,
+    "cls": 0
+  },
+  "consoleErrors": []
+}

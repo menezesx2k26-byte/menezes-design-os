@@ -1,0 +1,30 @@
+{
+  "browser": "149.0.7827.0",
+  "failures": [
+    {
+      "label": "390: all five destinations initially visible without lateral scrolling",
+      "message": "[[16,104.53125,0,390],[110.53125,214.625,0,390],[220.625,314.265625,0,390],[320.265625,414.109375,0,390],[420.109375,512.71875,0,390]]"
+    }
+  ],
+  "performance": [
+    {
+      "run": 1,
+      "lcp": 76,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "lcp": 68,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "lcp": 72,
+      "cls": 0
+    }
+  ],
+  "medians": {
+    "lcp": 72,
+    "cls": 0
+  }
+}

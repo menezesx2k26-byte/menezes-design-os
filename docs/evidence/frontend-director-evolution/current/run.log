@@ -1,0 +1,29 @@
+{
+  "browser": "149.0.7827.0",
+  "failures": [],
+  "performance": [
+    {
+      "run": 1,
+      "lcp": 60,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "lcp": 64,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "lcp": 52,
+      "cls": 0
+    }
+  ],
+  "medians": {
+    "lcp": 60,
+    "cls": 0
+  }
+}
+
+real	0m7.799s
+user	0m10.755s
+sys	0m2.565s

@@ -1,0 +1,36 @@
+
+   • turbo 2.11.11
+   • Packages in scope: @menezes-design/catalog
+   • Running build in 1 package
+   • Remote caching disabled, using shared worktree cache
+
+@menezes-design/tokens:build: cache bypass, force executing a9b2e1851394c5cb
+@menezes-design/ui:build: cache bypass, force executing e1df554c98c95703
+@menezes-design/motion:build: cache bypass, force executing 39c86371e3a4fe27
+@menezes-design/tokens:build: $ node -e "console.log('tokens: source exports ready')"
+@menezes-design/motion:build: $ node -e "console.log('motion: CSS ready')"
+@menezes-design/ui:build: $ tsc -p tsconfig.json
+@menezes-design/tokens:build: tokens: source exports ready
+@menezes-design/motion:build: motion: CSS ready
+@menezes-design/blocks:build: cache bypass, force executing d30d1ef7fdaa3590
+@menezes-design/blocks:build: $ tsc -p tsconfig.json
+@menezes-design/catalog:build: cache bypass, force executing 21fa10c002089fbf
+@menezes-design/catalog:build: $ node ../../scripts/generate-portal-manifest.mjs
+@menezes-design/catalog:build: design-os: generated public manifest { workspaces: 6, sources: 8, registry: 1 }
+@menezes-design/catalog:build: $ tsc --noEmit -p tsconfig.json && vite build
+@menezes-design/catalog:build: vite v7.3.8 building client environment for production...
+@menezes-design/catalog:build: transforming...
+@menezes-design/catalog:build: ✓ 38 modules transformed.
+@menezes-design/catalog:build: rendering chunks...
+@menezes-design/catalog:build: computing gzip size...
+@menezes-design/catalog:build: dist/index.html                   0.57 kB │ gzip:  0.38 kB
+@menezes-design/catalog:build: dist/assets/index-CgLy7BNv.css   26.86 kB │ gzip:  6.22 kB
+@menezes-design/catalog:build: dist/assets/index-DypSoXje.js   244.87 kB │ gzip: 75.96 kB
+@menezes-design/catalog:build: ✓ built in 850ms
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    5.788s
+
+ WARNING  no output files found for task @menezes-design/motion#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @menezes-design/tokens#build. Please check your `outputs` key in `turbo.json`
