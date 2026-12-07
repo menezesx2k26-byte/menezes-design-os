@@ -40,3 +40,14 @@ test("independent products are not nested in the design monorepo", () => {
   assert.ok(!existsSync(resolve(root, "apps/curriculo-flow")));
 });
 
+
+test("hosted verification covers the PR head and merged result with telemetry disabled", () => {
+  const workflow = read(".github/workflows/ci.yml");
+  const storybook = JSON.parse(read("apps/storybook/package.json"));
+  assert.match(workflow, /checkout:\s*\$\{\{ fromJSON\(github\.event_name == 'pull_request' && '\["default","head"\]' \|\| '\["default"\]'\) \}\}/);
+  assert.match(workflow, /matrix\.checkout == 'head' && github\.event\.pull_request\.head\.sha \|\| github\.sha/);
+  assert.match(workflow, /run: pnpm install --frozen-lockfile/);
+  assert.match(workflow, /run: pnpm check/);
+  assert.match(workflow, /TURBO_TELEMETRY_DISABLED: '1'/);
+  assert.match(storybook.scripts.build, /^storybook build --disable-telemetry -o storybook-static$/);
+});
