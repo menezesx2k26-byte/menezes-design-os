@@ -14,6 +14,25 @@
 
 Leia **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)** para conectar agentes e operar o serviço.
 
+## Instalação local para agentes
+
+Em um clone autorizado deste repositório privado, use Node.js 24 e Corepack. Na raiz do clone, instale as dependências do lockfile e gere o MCP local:
+
+```sh
+corepack pnpm run setup:mcp
+```
+
+Registre o servidor stdio no Codex. Substitua `CAMINHO_ABSOLUTO_DO_CLONE` pelo caminho local e mantenha as aspas se houver espaços.
+
+```sh
+codex mcp add menezes-design-os-local -- node "CAMINHO_ABSOLUTO_DO_CLONE/apps/agent-mcp/dist/stdio.cjs"
+codex mcp list
+```
+
+O Codex inicia o processo pelo stdio. Para outro cliente compatível, use `node` como comando e o caminho absoluto do `stdio.cjs` como argumento. O acesso ao clone autoriza essa execução local. O modo stdio usa os dados do checkout, dispensa token HTTP e não abre uma porta de rede. Após atualizar o clone, execute `setup:mcp` de novo e reinicie a sessão do agente. Para usar o serviço hospedado, siga a configuração autenticada em [docs/AGENT_MCP.md](docs/AGENT_MCP.md).
+
+Consulte [AGENTS.md](AGENTS.md) para o fluxo de trabalho com as ferramentas.
+
 ## Responsabilidades
 
 `ops-codex-os/skills/frontend-director` mantém a autoridade global de orquestração. O Design OS é a fonte subordinada de ferramentas e componentes próprios. O serviço é **read-only**: não executa comandos arbitrários, não altera repositórios nem implanta projetos de terceiros. Os agentes fazem a implementação nos seus próprios ambientes usando as informações obtidas.

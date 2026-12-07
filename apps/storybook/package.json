@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006 --host 127.0.0.1",
-    "build": "storybook build -o storybook-static",
+    "build": "storybook build --disable-telemetry -o storybook-static",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

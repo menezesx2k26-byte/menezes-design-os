@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @menezes-design/catalog dev",
+    "setup:mcp": "corepack pnpm install --frozen-lockfile && corepack pnpm --filter @menezes-design/agent-mcp build",
     "storybook": "pnpm --filter @menezes-design/storybook storybook",
     "design:route": "node scripts/design-route.mjs",
     "build": "turbo run build",

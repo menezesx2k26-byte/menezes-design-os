@@ -2,7 +2,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { themes } from "../packages/tokens/src/index.js";
-import { routes } from "./design-route.mjs";
+import { resolveRoute, routes } from "./design-route.mjs";
+
+for (const need of Object.keys(routes)) resolveRoute(need);
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const read=(path)=>readFileSync(resolve(root,path),"utf8");
